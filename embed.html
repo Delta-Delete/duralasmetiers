@@ -392,7 +392,8 @@
       });
       // Same-origin fallback if a restored iframe does not replay its ready message.
       iframe.addEventListener("load", ready);
-      iframe.src = page;
+      if (!journalRaccord) target.searchParams.set("edition", "feuillet-musical-87a39fb");
+      iframe.src = journalRaccord ? page : target.href;
     })();
   </script>
 
