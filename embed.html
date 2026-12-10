@@ -285,9 +285,10 @@
         scheduleHeightChecks();
       }
 
-      const version = await getGlobalVersion();
-
-      iframe.src = withVersion(page, version);
+      const target = new URL(page, window.location.href);
+      const journalPreview = target.origin === window.location.origin &&
+        target.pathname === "/Smilodon/Journal/Memoires-de-Vahresh.html";
+      iframe.src = journalPreview ? page : withVersion(page, await getGlobalVersion());
 
       iframe.addEventListener("load", () => {
         scheduleHeightChecks();
