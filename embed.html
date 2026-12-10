@@ -300,8 +300,10 @@
       }
 
       const target = new URL(page, window.location.href);
-      const journalPrototype = target.origin === window.location.origin &&
-        target.pathname === "/Smilodon/Journal/Memoires-couverture-test.html";
+      const journalRaccord = target.origin === window.location.origin &&
+        target.pathname === "/Smilodon/Journal/Memoires-raccord-test.html";
+      const journalPrototype = journalRaccord || (target.origin === window.location.origin &&
+        target.pathname === "/Smilodon/Journal/Memoires-couverture-test.html");
 
       if (!journalPrototype) {
         iframe.addEventListener("load", () => { scheduleHeightChecks(); installObservers(); });
@@ -343,9 +345,21 @@
           if (clicked) cover.click();
         }));
       }
+      const hostOrigin = document.referrer ? new URL(document.referrer).origin : location.origin;
+      let geometry;
+      function relayGeometry(){
+        if(geometry)iframe.contentWindow.postMessage(geometry,location.origin);
+      }
+      window.addEventListener("message",event=>{
+        if(!journalRaccord||event.source!==window.parent||event.origin!==hostOrigin||event.data?.type!=="vahresh-raccord:geometry")return;
+        geometry=event.data;
+        relayGeometry();
+      });
+      if(journalRaccord)window.parent.postMessage({type:"vahresh-raccord:request"},hostOrigin);
       window.addEventListener("message", event => {
         if (event.origin !== location.origin || event.source !== iframe.contentWindow ||
             event.data?.type !== "vahresh-journal:ready") return;
+        if(journalRaccord)relayGeometry();
         ready();
       });
       // Same-origin fallback if a restored iframe does not replay its ready message.
