@@ -1,20 +1,12 @@
-/* CORRECTION FIREFOX 2 : Force la barre de scroll pour éviter le saut de page au clic */
-html {
-  overflow-y: scroll;
-}
+/* Chargé après duralas-base.css, qui définit les règles communes et les correctifs Firefox. */
 
 body {
   margin: 0;
-  color: #dbcca8;
-  background: transparent;
 }
 
 .quest-accordion {
-  width: 100%;
   margin: 0;
-  font-size: 13px;
   line-height: 1.45;
-  color: #dbcca8;
   overflow-x: hidden;
 }
 
@@ -35,35 +27,19 @@ body {
   margin: 8px 0;
   border: 1px solid rgba(247, 233, 201, 0.22);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
   overflow: hidden;
   box-shadow: 0 0 14px rgba(0, 0, 0, 0.10);
 }
 
 .quest-accordion summary {
-  /* CORRECTION FIREFOX 2 : Stabilise la hitbox (zone de clic) */
-  display: block;
-  
-  cursor: pointer;
   padding: 10px 14px;
-  font-weight: 700;
-  list-style: none;
   color: #ffffff;
   background: linear-gradient(to right, rgba(247, 233, 201, 0.08), rgba(247, 233, 201, 0.02));
   transition: background 0.2s ease;
-  
-  /* CORRECTION FIREFOX 1 */
-  user-select: none;
-  -moz-user-select: none;
-  -webkit-user-select: none;
 }
 
 .quest-accordion summary:hover {
   background: linear-gradient(to right, rgba(247, 233, 201, 0.14), rgba(247, 233, 201, 0.04));
-}
-
-.quest-accordion summary::-webkit-details-marker {
-  display: none;
 }
 
 .quest-accordion summary::before {
@@ -77,20 +53,14 @@ body {
 }
 
 .quest-scroll {
-  width: 100%;
   max-height: 800px;
-  overflow-y: auto;
-  overflow-x: hidden;
   padding: 8px;
   box-sizing: border-box;
 }
 
 .quest-table {
-  width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  table-layout: fixed;
-  color: #dbcca8;
   background: rgba(255, 255, 255, 0.015);
   border: 1px solid rgba(247, 233, 201, 0.18);
   border-radius: 8px;
@@ -101,10 +71,6 @@ body {
 .quest-table th,
 .quest-table td {
   padding: 9px 10px;
-  vertical-align: top;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-word;
   border-right: 1px solid rgba(247, 233, 201, 0.16);
   border-bottom: 1px solid rgba(247, 233, 201, 0.16);
   box-sizing: border-box;
@@ -121,8 +87,6 @@ body {
 }
 
 .quest-table th {
-  font-weight: 700;
-  color: #ffffff;
   background: rgba(247, 233, 201, 0.07);
 }
 
@@ -166,9 +130,7 @@ body {
 }
 
 .quest-table.quest-table-ressources th {
-  font-size: 13px;
   line-height: 1.2;
-  padding: 8px 4px;
 }
 
 .quest-table.quest-table-ressources th:first-child,
@@ -191,6 +153,32 @@ body {
   padding: 6px 4px;
 }
 
+.ressources-wrap {
+  width: 100%;
+}
+
+.quest-table-fusion .creature-name,
+.quest-table-fusion .resource-name,
+.quest-table-fusion .res-name {
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.quest-table-fusion .res-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quest-table-fusion .quest-empty {
+  opacity: 0.7;
+}
+
+.quest-table-fusion .bonus-row {
+  text-align: center;
+  font-style: italic;
+}
+
 .quest-members {
   padding: 8px;
   border-top: 1px solid rgba(247, 233, 201, 0.10);
@@ -207,19 +195,9 @@ body {
 }
 
 .quest-members summary {
-  /* CORRECTION FIREFOX 2 : Stabilise la hitbox (zone de clic) */
-  display: block;
-  
   padding: 8px 10px;
-  font-weight: 700;
   color: #e6d6b0;
   background: rgba(0, 0, 0, 0.28);
-
-  /* CORRECTION FIREFOX 1 */
-  cursor: pointer;
-  user-select: none;
-  -moz-user-select: none;
-  -webkit-user-select: none;
 }
 
 .quest-members summary:hover {
@@ -229,42 +207,12 @@ body {
 .quest-members-list {
   padding: 10px;
   border-top: 1px solid rgba(247, 233, 201, 0.10);
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-word;
   color: #cfbd98;
   background: rgba(0, 0, 0, 0.22);
 }
 
 .mentions-auto {
   color: inherit;
-}
-
-.quest-accordion a,
-.quest-accordion a:link {
-  color: #f7e9c9;
-}
-
-.quest-accordion a:visited,
-.quest-accordion a:active {
-  color: #f7e9c9;
-}
-
-.quest-accordion a:hover {
-  color: #ffffff;
-}
-
-.forum-mention,
-.forum-mention:link,
-.forum-mention:visited,
-.forum-mention:active {
-  color: #f7e9c9;
-  text-decoration: none;
-}
-
-.forum-mention:hover {
-  color: #ffffff;
-  text-decoration: underline;
 }
 
 .quest-scroll::-webkit-scrollbar {

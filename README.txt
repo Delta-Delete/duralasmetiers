@@ -52,4 +52,60 @@ Formats
 JPG ou WebP pour les fonds, bannières et grandes images. Le PNG a été utilisé jusqu’à présent.
 PNG uniquement lorsqu’une transparence est nécessaire, comme pour les icônes.
 
-Enfin, lors de la modification de n’importe quelle donnée, il faut changer la version dans le document version.json en augmentant sa valeur de 1. Cela permet de forcer la mise à jour de tous les iframes pour tout le monde, sans avoir à les modifier un par un, et d’éviter que certains utilisateurs continuent d’afficher d’anciennes données à cause du cache navigateur.
+Maintenance de la V1.1
+
+Les liens du forum ne changent pas. Les trois pages embed utilisent embed-common.js.
+Le journal et l’atelier des portraits chargent leurs propres modules à la demande.
+L’annuaire reste dans liste_membres.html. Les pages qui contiennent des mentions
+chargent mentions-autolink.js. Les pages de récolte conservent leurs données dans
+le bloc JSON « ressources-data ». Le rendu commun est dans metiers-ressources.js.
+
+Mise à jour des données et du cache
+
+Pour modifier une recette, une quête ou une ressource, éditer le fichier du métier.
+Lors du chargement d’une iframe, la date Last-Modified du manifeste version.json
+est intégrée à la version si l’hébergeur la fournit. Sur un hébergement qui ne la
+renouvelle pas, incrémenter la valeur de version.json. Les URL directes des
+pages HTML restent soumises au cache HTTP normal de l’hébergeur.
+
+Après une modification de JavaScript ou de CSS, lancer la commande suivante
+depuis la racine du dépôt puis inclure les fichiers actualisés dans le même commit.
+Les URL des dépendances reprennent une empreinte de leur contenu.
+
+    python3 tools/cache.py
+
+Contrôles avant publication (Python 3.10+)
+
+    python3 tools/cache.py --check
+    python3 tools/validate.py
+
+Le validateur vérifie les recettes, les quêtes, les ressources, les profils et les
+liens locaux. Il signale les anomalies héritées du dépôt d9d4be9 et renvoie un
+code d’erreur pour les nouvelles. Il ne consulte pas le forum et ne vérifie pas
+l’exactitude des règles du jeu. Après correction d’une anomalie, retirer son
+exception de KNOWN pour détecter son éventuel retour.
+
+Tests dans Chromium
+
+    python3 -m pip install playwright
+    python3 -m playwright install chromium
+    python3 tools/embeds.py
+    git worktree add --detach ../metiers-reference d9d4be9cc08d2bbe65b2a985c62de138a6408218
+    python3 tools/compare.py ../metiers-reference
+
+Le test des iframes simule le parent du forum. Le comparateur vérifie les liens et
+les pixels à 360 et 580 px, volets fermés puis ouverts. Il accepte un autre dossier
+de référence pour les prochaines versions. Les différences de contenu volontaires
+apparaissent aussi dans les résultats. Par défaut, la police de secours est utilisée
+hors ligne. Pour utiliser Philosopher, ajouter --fonts suivi du chemin du répertoire
+contenant philo-400.ttf et philo-700.ttf.
+
+Retour à la version précédente
+
+La branche sauvegarde-metiers-2026-12-29-d9d4be9 conserve l’état complet avant la
+V1.1. Si la V1.1 est encore le dernier commit de main, vérifier le journal Git et
+appliquer git revert sur ce commit depuis une copie propre de main, puis publier
+le commit inverse. Si d’autres changements sont intervenus, préserver ces changements
+en vérifiant le diff et les éventuels conflits avant publication. Ne pas réinitialiser
+de force la branche principale. Après publication, contrôler la forge et la chasse
+sur le forum, y compris les volets et les liens des membres.

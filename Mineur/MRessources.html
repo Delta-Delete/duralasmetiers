@@ -11,67 +11,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../duralas-base.css">
-  <link rel="stylesheet" href="../metiers-base.css">
+  <link rel="stylesheet" href="../duralas-base.css?v=d4bc90fa5ab7">
+  <link rel="stylesheet" href="../metiers-base.css?v=ecd84da580bf">
 
-  <script src="../mentions-autolink.js" defer></script>
-
-  <style>
-    body {
-      margin: 0;
-      background: transparent;
-    }
-
-    .ressources-wrap {
-      width: 100%;
-    }
-
-    .quest-table-fusion .res-name {
-      white-space: nowrap;
-      font-weight: 700;
-    }
-
-    .quest-table-fusion .res-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .quest-table-fusion .quest-empty {
-      opacity: 0.7;
-    }
-
-    .quest-table-fusion .bonus-row {
-      text-align: center;
-      font-style: italic;
-    }
-
-    .single-resource-label {
-      margin: 0 0 8px 0;
-      font-weight: 700;
-    }
-  </style>
+  <script src="../metiers-ressources.js?v=1106f7159eb3" defer></script>
 </head>
 <body>
 
   <div class="ressources-wrap" id="app"></div>
 
-  <script>
-    const tiers = [
-      "Novice (0 à 40 p.m)",
-      "Apprenti (41 à 80 p.m)",
-      "Compagnon (81 à 120 p.m)",
-      "Expert (121 à 160 p.m)",
-      "Maître (161 à 200 p.m)"
-    ];
-
-    const bonusText = "Bonus (en cas de bons RPs : 1 Saphir OU 1 Rubis OU 1 Émeraude ET/OU 5 p.m bonus) selon la qualité.";
-
-    const resources = [
+  <script type="application/json" id="ressources-data">
+  {
+    "heading": "Ressource",
+    "nameClass": "res-name",
+    "notFound": "Ressource introuvable.",
+    "aliases": {},
+    "bonusText": "Bonus (en cas de bons RPs : 1 Saphir OU 1 Rubis OU 1 Émeraude ET/OU 5 p.m bonus) selon la qualité.",
+    "resources": [
       {
-        key: "fer",
-        label: "Fer",
-        values: [
+        "key": "fer",
+        "label": "Fer",
+        "values": [
           [
             "0 à 10 p.m : 5/RP",
             "11 à 20 p.m : 10/RP",
@@ -85,9 +45,9 @@
         ]
       },
       {
-        key: "cuivre",
-        label: "Cuivre",
-        values: [
+        "key": "cuivre",
+        "label": "Cuivre",
+        "values": [
           "/",
           [
             "41 à 50 p.m : 5/RP",
@@ -101,9 +61,9 @@
         ]
       },
       {
-        key: "argent",
-        label: "Argent",
-        values: [
+        "key": "argent",
+        "label": "Argent",
+        "values": [
           "/",
           "/",
           [
@@ -117,9 +77,9 @@
         ]
       },
       {
-        key: "or",
-        label: "Or",
-        values: [
+        "key": "or",
+        "label": "Or",
+        "values": [
           "/",
           "/",
           "/",
@@ -133,9 +93,9 @@
         ]
       },
       {
-        key: "diamant",
-        label: "Diamant",
-        values: [
+        "key": "diamant",
+        "label": "Diamant",
+        "values": [
           "/",
           "/",
           "/",
@@ -148,88 +108,8 @@
           ]
         ]
       }
-    ];
-
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-    }
-
-    function renderCell(value) {
-      if (Array.isArray(value)) {
-        return `<div class="res-lines">${value.map(line => `<div>${escapeHtml(line)}</div>`).join("")}</div>`;
-      }
-      if (value === "/") {
-        return `<span class="quest-empty">/</span>`;
-      }
-      return escapeHtml(value);
-    }
-
-    function renderAllTable() {
-      return `
-        <div class="quest-accordion">
-          <table class="quest-table quest-table-ressources quest-table-fusion">
-            <tr>
-              <th>Ressource</th>
-              ${tiers.map(t => `<th>${escapeHtml(t)}</th>`).join("")}
-            </tr>
-            ${resources.map(resource => `
-              <tr>
-                <td class="res-name">${escapeHtml(resource.label)}</td>
-                ${resource.values.map(value => `<td>${renderCell(value)}</td>`).join("")}
-              </tr>
-            `).join("")}
-            <tr>
-              <td colspan="6" class="bonus-row">${escapeHtml(bonusText)}</td>
-            </tr>
-          </table>
-        </div>
-      `;
-    }
-
-    function renderSingleTable(resource) {
-      return `
-        <div class="quest-accordion">
-          <table class="quest-table quest-table-ressources quest-table-fusion">
-            <tr>
-              ${tiers.map(t => `<th>${escapeHtml(t)}</th>`).join("")}
-            </tr>
-            <tr>
-              ${resource.values.map(value => `<td>${renderCell(value)}</td>`).join("")}
-            </tr>
-            <tr>
-              <td colspan="5" class="bonus-row">${escapeHtml(bonusText)}</td>
-            </tr>
-          </table>
-        </div>
-      `;
-    }
-
-    function init() {
-      const app = document.getElementById("app");
-      const params = new URLSearchParams(window.location.search);
-      const resKey = (params.get("res") || "").toLowerCase();
-
-      if (!resKey) {
-        app.innerHTML = renderAllTable();
-        return;
-      }
-
-      const resource = resources.find(r => r.key === resKey);
-
-      if (!resource) {
-        app.innerHTML = `<p>Ressource introuvable.</p>`;
-        return;
-      }
-
-      app.innerHTML = renderSingleTable(resource);
-    }
-
-    init();
+    ]
+  }
   </script>
 
 </body>

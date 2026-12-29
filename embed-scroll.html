@@ -37,47 +37,9 @@
   <iframe id="embed-frame" scrolling="auto"></iframe>
   <div id="embed-error"></div>
 
-  <script>
-    (async function () {
-      const iframe = document.getElementById("embed-frame");
-      const errorBox = document.getElementById("embed-error");
-      const params = new URLSearchParams(window.location.search);
-      const page = params.get("page");
-
-      if (!page) {
-        errorBox.style.display = "block";
-        errorBox.textContent = "Aucune page à afficher.";
-        return;
-      }
-
-      if (/^https?:\/\//i.test(page) || page.startsWith("//")) {
-        errorBox.style.display = "block";
-        errorBox.textContent = "URL externe refusée.";
-        return;
-      }
-
-      async function getGlobalVersion() {
-        try {
-          const res = await fetch("./version.json", { cache: "no-store" });
-          if (!res.ok) return Date.now();
-          const data = await res.json();
-          return data.version || Date.now();
-        } catch (e) {
-          return Date.now();
-        }
-      }
-
-      function withVersion(url, version) {
-        const sep = url.includes("?") ? "&" : "?";
-        return url + sep + "_embedv=" + encodeURIComponent(version);
-      }
-
-      const version = await getGlobalVersion();
-      iframe.src = withVersion(page, version);
-    })();
-  </script>
+  <script src="./embed-common.js?v=00defaeac58d" data-mode="scroll"></script>
 
 </body>
 </html>
 
-<!-- Ex: <iframe src="https://delta-delete.github.io/duralasmetiers/embed-scroll.html?page=Bricoleur/BricoleurCrafts.html" style="width:100%;height:800px;border:none;"></iframe> --> 
+<!-- Ex: <iframe src="https://delta-delete.github.io/duralasmetiers/embed-scroll.html?page=Bricoleur/BricoleurCrafts.html" style="width:100%;height:800px;border:none;"></iframe> -->

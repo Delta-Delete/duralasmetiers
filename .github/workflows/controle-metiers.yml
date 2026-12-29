@@ -1,0 +1,24 @@
+name: Contrôle des métiers
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Vérifier les données et le cache
+        run: |
+          python3 tools/validate.py
+          python3 tools/cache.py --check
+      - name: Vérifier la syntaxe des scripts
+        run: |
+          for file in *.js; do
+            node --input-type=module --check < "$file"
+          done

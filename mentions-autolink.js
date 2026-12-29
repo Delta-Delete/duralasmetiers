@@ -110,13 +110,17 @@
   }
 
   async function initMentions() {
+    const lists = document.querySelectorAll(".quest-members-list, .mentions-auto");
+    if (!lists.length) return;
+
     try {
       const response = await fetch(MEMBER_LIST_URL, { cache: "no-store" });
+      if (!response.ok) throw new Error(`Annuaire indisponible (HTTP ${response.status})`);
       const html = await response.text();
       const doc = new DOMParser().parseFromString(html, "text/html");
       const membersMap = buildMembersMap(doc);
 
-      document.querySelectorAll(".quest-members-list, .mentions-auto").forEach((el) => {
+      lists.forEach((el) => {
         processMembersList(el, membersMap);
       });
     } catch (error) {
